@@ -1,0 +1,12 @@
+---
+# tasks file for loadbalancer
+- name: Установка Nginx
+  apt:
+    name: "nginx"
+    state: present
+
+- name: Подмена веб-страницы
+  ansible.builtin.template:
+    src: default
+    dest: /etc/nginx/sites-available/default
+  notify: "Nginx Reloader"

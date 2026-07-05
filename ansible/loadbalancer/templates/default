@@ -1,0 +1,15 @@
+upstream sprint11 {
+      server 192.168.90.60:80;
+      server 192.168.90.70:80;
+}
+
+
+server {
+
+        listen 3000 default_server;
+        listen [::]:3000 default_server;
+
+        location / {
+                proxy_pass http://sprint11;
+        }
+}
